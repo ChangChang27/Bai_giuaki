@@ -1,243 +1,450 @@
-# 🏠 THIẾT KẾ HỆ THỐNG CHIẾU SÁNG THÔNG MINH VÀ GIÁM SÁT MÔI TRƯỜNG TRONG NHÀ ỨNG DỤNG IoT
+<div align="center">
 
-## 📌 1. Đặt bài toán
+# 🏠 SMART HOME IoT
 
-💡 **Bối cảnh thực tế**
+## THIẾT KẾ HỆ THỐNG CHIẾU SÁNG THÔNG MINH VÀ GIÁM SÁT MÔI TRƯỜNG TRONG NHÀ ỨNG DỤNG IoT
 
-Trong cuộc sống hiện đại, nhu cầu sử dụng các thiết bị điện thông minh trong gia đình ngày càng tăng. Hệ thống chiếu sáng, giám sát nhiệt độ, độ ẩm và cảnh báo khí gas đóng vai trò quan trọng trong việc nâng cao chất lượng cuộc sống, tiết kiệm năng lượng và đảm bảo an toàn cho người sử dụng.
+*IoT-Based Smart Lighting and Indoor Environmental Monitoring System*
 
-⚠️ **Vấn đề cần giải quyết**
+![ESP32](https://img.shields.io/badge/Hardware-ESP32-blue?style=for-the-badge)
+![Arduino](https://img.shields.io/badge/Platform-Arduino-00979D?style=for-the-badge)
+![MQTT](https://img.shields.io/badge/Protocol-MQTT-660066?style=for-the-badge)
+![NodeRED](https://img.shields.io/badge/Dashboard-Node--RED-red?style=for-the-badge)
 
-Trong thực tế, các thiết bị chiếu sáng trong gia đình vẫn thường được điều khiển thủ công, tồn tại một số hạn chế:
+**Chiếu sáng tự động • Giám sát môi trường • Cảnh báo khí gas • Điều khiển từ xa**
 
-- 💡 Đèn có thể bị bỏ quên khi không sử dụng, gây lãng phí điện năng.
-- 🌙 Hệ thống chiếu sáng chưa tự động thích ứng với ánh sáng môi trường.
-- 🏠 Người dùng phải trực tiếp bật hoặc tắt thiết bị tại từng phòng.
-- ⚠️ Khó phát hiện kịp thời những dấu hiệu bất thường liên quan đến khí gas trong phòng bếp.
-- 📱 Thiếu khả năng giám sát và điều khiển các thiết bị từ xa.
+</div>
 
-🚀 **Ý tưởng đề xuất**
+---
 
-Xuất phát từ những vấn đề trên, đề tài đề xuất xây dựng một hệ thống chiếu sáng thông minh kết hợp giám sát môi trường trong nhà ứng dụng công nghệ IoT.
+## 📑 Mục lục
 
-Hệ thống sử dụng ESP32 kết hợp với các cảm biến, nút nhấn và đèn LED để xây dựng mô hình nhà thông minh gồm bốn khu vực: phòng khách, phòng ngủ, phòng bếp và hành lang.
+- [1. Đặt bài toán](#1-đặt-bài-toán)
+- [2. Mục tiêu đề tài](#2-mục-tiêu-đề-tài)
+- [3. Thiết kế chức năng](#3-thiết-kế-chức-năng)
+- [4. Thiết kế phần cứng](#4-thiết-kế-phần-cứng)
+- [5. Kiến trúc hệ thống](#5-kiến-trúc-hệ-thống)
+- [6. Kết quả dự kiến](#6-kết-quả-dự-kiến)
+- [7. Hạn chế và hướng phát triển](#7-hạn-chế-và-hướng-phát-triển)
+- [8. Tài liệu tham khảo](#8-tài-liệu-tham-khảo)
 
-Dữ liệu được truyền thông qua giao thức MQTT, cho phép người dùng theo dõi và điều khiển từ xa trên máy tính hoặc điện thoại thông qua Node-RED Dashboard.
+---
 
-## 🎯 2. Mục tiêu đề tài
+## 1. Đặt bài toán
 
-- 💡 Xây dựng hệ thống chiếu sáng tự động cho các khu vực trong nhà.
-- 🚶 Phát hiện người hoặc vật cản bằng cảm biến hồng ngoại FC-51.
-- 🌙 Điều khiển đèn dựa trên điều kiện ánh sáng môi trường.
-- 🛏️ Điều khiển màu sắc và độ sáng đèn phòng ngủ.
-- 🌡️ Giám sát nhiệt độ và độ ẩm bằng cảm biến DHT11.
-- 🔔 Phát hiện và cảnh báo khi tín hiệu cảm biến khí MQ-2 vượt ngưỡng.
-- ⚙️ Thu thập và xử lý dữ liệu bằng ESP32.
-- 🌐 Truyền dữ liệu thông qua giao thức MQTT.
-- 📊 Xây dựng giao diện giám sát và điều khiển bằng Node-RED Dashboard.
+### 🌍 1.1. Bối cảnh thực tế
 
-## 🛠️ 3. Nội dung chính
+Cùng với sự phát triển của Internet vạn vật (Internet of Things – IoT), các hệ thống nhà thông minh đang trở thành một xu hướng ứng dụng công nghệ trong đời sống hiện đại.
 
-| STT | Khu vực | Chức năng | Mô tả |
+Việc tích hợp cảm biến, vi điều khiển và công nghệ truyền thông không dây cho phép các thiết bị trong gia đình tự động thu thập thông tin, xử lý dữ liệu và phản hồi theo điều kiện môi trường thực tế.
+
+Trong đó, hệ thống chiếu sáng thông minh kết hợp giám sát môi trường là một ứng dụng có tính thực tiễn cao, góp phần nâng cao sự tiện nghi, tối ưu hóa năng lượng tiêu thụ và hỗ trợ đảm bảo an toàn trong sinh hoạt.
+
+### ⚠️ 1.2. Vấn đề cần giải quyết
+
+Các hệ thống điện và chiếu sáng truyền thống trong gia đình còn tồn tại những hạn chế sau:
+
+| Vấn đề | Ảnh hưởng |
+|---|---|
+| Điều khiển chiếu sáng thủ công | Người dùng phải trực tiếp thao tác tại từng khu vực |
+| Quên tắt đèn khi không sử dụng | Gây lãng phí điện năng |
+| Chiếu sáng chưa thích ứng với môi trường | Đèn có thể hoạt động khi ánh sáng tự nhiên đã đủ |
+| Thiếu khả năng giám sát môi trường | Khó theo dõi nhiệt độ và độ ẩm trong nhà |
+| Thiếu cảnh báo khí gas | Khó nhận biết sớm các dấu hiệu bất thường tại phòng bếp |
+| Hạn chế trong điều khiển từ xa | Giảm tính tiện lợi và khả năng quản lý thiết bị |
+
+### 💡 1.3. Giải pháp đề xuất
+
+Đề tài đề xuất xây dựng hệ thống chiếu sáng thông minh và giám sát môi trường trong nhà dựa trên nền tảng IoT, sử dụng ESP32 làm bộ xử lý trung tâm.
+
+Hệ thống được triển khai trên mô hình nhà gồm bốn khu vực chức năng:
+
+- 🛋️ Phòng khách.
+- 🛏️ Phòng ngủ.
+- 🍳 Phòng bếp.
+- 🚶 Hành lang.
+
+Mỗi khu vực được thiết kế với các chức năng phù hợp với nhu cầu sử dụng thực tế. ESP32 tiếp nhận dữ liệu cảm biến, xử lý thông tin và tự động điều khiển các thiết bị theo những điều kiện đã được thiết lập.
+
+Thông qua kết nối Wi-Fi và giao thức MQTT, hệ thống có khả năng trao đổi dữ liệu với máy chủ và cung cấp giao diện giám sát, điều khiển trên Node-RED Dashboard.
+
+Giải pháp hướng tới ba giá trị chính:
+
+> **Tiện nghi – Tiết kiệm năng lượng – Giám sát và hỗ trợ an toàn.**
+
+---
+
+## 2. Mục tiêu đề tài
+
+### 🎯 2.1. Mục tiêu tổng quát
+
+Thiết kế và xây dựng mô hình nhà thông minh có khả năng tự động điều khiển hệ thống chiếu sáng, giám sát các thông số môi trường và cảnh báo bất thường, đồng thời hỗ trợ theo dõi và điều khiển từ xa thông qua công nghệ IoT.
+
+### 📋 2.2. Mục tiêu cụ thể
+
+- Xây dựng mô hình phần cứng sử dụng ESP32 và các cảm biến thực tế.
+- Tự động hóa hệ thống chiếu sáng tại bốn khu vực trong nhà.
+- Điều chỉnh hoạt động của đèn dựa trên tín hiệu cảm biến hồng ngoại và ánh sáng môi trường.
+- Điều khiển chế độ màu và độ sáng đèn bằng kỹ thuật PWM.
+- Thu thập dữ liệu nhiệt độ, độ ẩm và tín hiệu cảm biến khí gas.
+- Hiển thị thông tin và trạng thái thiết bị trên màn hình OLED.
+- Xây dựng hệ thống truyền thông MQTT qua broker online.
+- Thiết kế giao diện Node-RED Dashboard trên máy tính và điện thoại.
+- Duy trì khả năng điều khiển tại chỗ khi hệ thống mất kết nối Internet.
+
+---
+
+## 3. Thiết kế chức năng
+
+### 3.1. Tổng quan chức năng
+
+| STT | Khu vực | Chức năng | Giải pháp thực hiện |
 |:---:|---|---|---|
-| 01 | Phòng khách | 💡 Chiếu sáng tự động | Bật đèn khi FC-51 phát hiện vật cản |
-| 02 | Phòng khách | 🔘 Điều khiển thủ công | Bật hoặc tắt đèn bằng nút nhấn |
-| 03 | Phòng khách | 🌡️ Giám sát môi trường | Đo nhiệt độ và độ ẩm bằng DHT11 |
-| 04 | Phòng ngủ | 🎨 Đổi chế độ đèn | Chuyển đổi giữa đèn trắng, đèn vàng và tắt |
-| 05 | Phòng ngủ | 🔆 Điều chỉnh độ sáng | Nhấn giữ nút để thay đổi độ sáng bằng PWM |
-| 06 | Phòng bếp | 💡 Chiếu sáng tự động | Bật đèn khi FC-51 phát hiện vật cản |
-| 07 | Phòng bếp | ⚠️ Cảnh báo khí gas | LED đỏ nhấp nháy khi MQ-2 vượt ngưỡng |
-| 08 | Hành lang | 🌙 Nhận biết sáng tối | Sử dụng LDR xác định điều kiện ánh sáng |
-| 09 | Hành lang | 🚶 Chiếu sáng tuần tự | Hai LED bật lần lượt khi trời tối và có vật cản |
-| 10 | Toàn hệ thống | 🖥️ Hiển thị | OLED hiển thị nhiệt độ và trạng thái đèn |
-| 11 | Toàn hệ thống | 📡 Truyền thông | Truyền dữ liệu qua Wi-Fi và MQTT |
-| 12 | Toàn hệ thống | 📊 Giám sát từ xa | Theo dõi và điều khiển qua Node-RED Dashboard |
+| 01 | Phòng khách | Chiếu sáng tự động | Cảm biến FC-51 |
+| 02 | Phòng khách | Điều khiển thủ công | Nút nhấn |
+| 03 | Phòng khách | Giám sát nhiệt độ, độ ẩm | DHT11 |
+| 04 | Phòng ngủ | Chuyển đổi màu đèn | LED trắng và LED vàng |
+| 05 | Phòng ngủ | Điều chỉnh độ sáng | PWM và nút nhấn |
+| 06 | Phòng bếp | Chiếu sáng tự động | FC-51 |
+| 07 | Phòng bếp | Cảnh báo khí gas | MQ-2 và LED đỏ |
+| 08 | Hành lang | Nhận biết sáng tối | LDR |
+| 09 | Hành lang | Chiếu sáng tuần tự | FC-51 và hai LED |
+| 10 | Toàn hệ thống | Hiển thị thông tin | OLED SSD1306 |
+| 11 | Toàn hệ thống | Truyền thông IoT | Wi-Fi và MQTT |
+| 12 | Toàn hệ thống | Giám sát và điều khiển | Node-RED Dashboard |
 
-## 🔌 4. Phần cứng sử dụng
+### 🛋️ 3.2. Phòng khách – Chiếu sáng và giám sát môi trường
 
-| Linh kiện | Số lượng | Hình ảnh | Chức năng |
-|---|:---:|---|---|
-| ESP32 DevKitC | 1 | ![ESP32](images/esp32.jpg) | Vi điều khiển trung tâm |
-| Cảm biến FC-51 | 3 | ![FC-51](images/fc51.jpg) | Phát hiện vật cản |
-| Cảm biến DHT11 | 1 | ![DHT11](images/dht11.jpg) | Đo nhiệt độ và độ ẩm |
-| Cảm biến MQ-2 | 1 | ![MQ-2](images/mq2.jpg) | Phát hiện khí dễ cháy và khói |
-| Cảm biến LDR | 1 | ![LDR](images/ldr.jpg) | Nhận biết ánh sáng môi trường |
-| Màn hình OLED SSD1306 | 1 | ![OLED](images/oled.jpg) | Hiển thị thông tin hệ thống |
-| Đèn LED | 7 | ![LED](images/led.jpg) | Chiếu sáng và cảnh báo |
-| Nút nhấn | 2 | ![Button](images/button.jpg) | Điều khiển thiết bị |
-| Điện trở | Nhiều | ![Resistor](images/resistor.jpg) | Hạn dòng và chia áp |
-| Nguồn điện 5V | 1 | ![Nguồn](images/power.jpg) | Cấp nguồn cho hệ thống |
+Phòng khách được thiết kế với hai phương thức điều khiển đèn, gồm điều khiển tự động thông qua cảm biến và điều khiển thủ công bằng nút nhấn.
 
-### 📍 Bảng kết nối chân ESP32
+Khi FC-51 phát hiện vật cản trong vùng nhận biết, ESP32 tự động bật đèn. Sau khi cảm biến không còn phát hiện vật cản trong 5 giây, hệ thống tự động tắt đèn nhằm hạn chế lãng phí điện năng.
 
-| Khu vực | Linh kiện | GPIO |
-|---|---|:---:|
-| Phòng khách | LED chiếu sáng | 13 |
-| Phòng khách | Nút nhấn | 18 |
-| Phòng khách | DHT11 | 23 |
-| Phòng khách | FC-51 | 33 |
-| Phòng ngủ | LED trắng | 25 |
-| Phòng ngủ | LED vàng | 26 |
-| Phòng ngủ | Nút nhấn | 27 |
-| Phòng bếp | LED chiếu sáng | 4 |
-| Phòng bếp | LED đỏ cảnh báo | 19 |
-| Phòng bếp | MQ-2 AO qua cầu chia áp | 34 |
-| Phòng bếp | FC-51 | 35 |
-| Hành lang | LED 1 | 16 |
-| Hành lang | LED 2 | 17 |
-| Hành lang | FC-51 | 32 |
-| Hành lang | LDR DO | 39 |
-| OLED | SDA | 21 |
-| OLED | SCL | 22 |
+Người dùng cũng có thể thay đổi trạng thái đèn trực tiếp thông qua nút nhấn.
 
-## 🧩 5. Sơ đồ khối hệ thống
+Cảm biến DHT11 được sử dụng để đo nhiệt độ và độ ẩm tại phòng khách. Các thông số được hiển thị trên OLED và truyền đến hệ thống giám sát.
 
-Hệ thống được chia thành các khối chức năng chính:
+### 🛏️ 3.3. Phòng ngủ – Điều khiển ánh sáng linh hoạt
 
-**Khối cảm biến:** Thu thập thông tin về vật cản, ánh sáng môi trường, nhiệt độ, độ ẩm và tín hiệu khí gas thông qua các cảm biến FC-51, LDR, DHT11 và MQ-2.
+Phòng ngủ được trang bị hai loại đèn có màu sắc khác nhau nhằm đáp ứng các nhu cầu sử dụng.
 
-**Khối điều khiển đầu vào:** Sử dụng nút nhấn để điều khiển thủ công đèn phòng khách, lựa chọn màu đèn và điều chỉnh độ sáng phòng ngủ.
+| Trạng thái | Mô tả |
+|:---:|---|
+| 0 | Tắt toàn bộ đèn |
+| 1 | Bật đèn trắng |
+| 2 | Bật đèn vàng |
 
-**Khối xử lý trung tâm:** ESP32 tiếp nhận, xử lý dữ liệu cảm biến và thực hiện các thuật toán điều khiển chiếu sáng, cảnh báo khí gas.
+Mỗi lần nhấn ngắn nút nhấn, hệ thống chuyển sang trạng thái tiếp theo theo chu trình:
 
-**Khối thực thi:** Bao gồm các đèn LED chiếu sáng tại từng khu vực và LED đỏ cảnh báo trong phòng bếp.
+```mermaid
+flowchart LR
+    A["TẮT"] -->|"Nhấn nút"| B["ĐÈN TRẮNG"]
+    B -->|"Nhấn nút"| C["ĐÈN VÀNG"]
+    C -->|"Nhấn nút"| A
 
-**Khối hiển thị:** Sử dụng màn hình OLED để hiển thị nhiệt độ, độ ẩm, trạng thái đèn và cảnh báo khí gas.
+    style A fill:#e2e8f0,stroke:#64748b,color:#334155
+    style B fill:#ffffff,stroke:#94a3b8,color:#334155
+    style C fill:#fef3c7,stroke:#d97706,color:#92400e
+```
 
-**Khối truyền thông:** Sử dụng Wi-Fi và giao thức MQTT để trao đổi dữ liệu với broker online.
+Khi người dùng nhấn giữ nút, ESP32 sử dụng kỹ thuật điều chế độ rộng xung (PWM) để điều chỉnh độ sáng theo chu trình tăng và giảm liên tục.
 
-**Khối giám sát và điều khiển:** Sử dụng Node-RED Dashboard để người dùng theo dõi thông số và điều khiển các thiết bị từ xa.
+Khi thả nút, độ sáng hiện tại được giữ nguyên.
 
-### Sơ đồ khối hệ thống
+### 🍳 3.4. Phòng bếp – Chiếu sáng và cảnh báo khí gas
+
+Phòng bếp tích hợp chức năng chiếu sáng tự động và giám sát tín hiệu khí gas.
+
+Cảm biến FC-51 hỗ trợ điều khiển đèn chiếu sáng dựa trên sự xuất hiện của vật cản.
+
+Cảm biến MQ-2 thu thập giá trị tín hiệu tương tự. ESP32 đọc giá trị ADC và so sánh với ngưỡng cảnh báo đã được thiết lập.
+
+| Điều kiện | Trạng thái |
+|---|---|
+| Cảm biến đang ổn định | Chờ đo |
+| Giá trị ADC dưới ngưỡng | Hoạt động bình thường |
+| Giá trị ADC vượt ngưỡng | LED đỏ nhấp nháy |
+
+Hệ thống cung cấp cảnh báo trực quan tại thiết bị và có thể hiển thị trạng thái cảnh báo trên Node-RED Dashboard.
+
+### 🚶 3.5. Hành lang – Chiếu sáng thích ứng với môi trường
+
+Hành lang sử dụng kết hợp cảm biến LDR và FC-51 để xác định điều kiện chiếu sáng.
+
+Hệ thống chỉ tự động bật đèn khi đáp ứng đồng thời hai điều kiện:
+
+- Ánh sáng môi trường ở mức thấp.
+- FC-51 phát hiện vật cản.
+
+Hai đèn LED được điều khiển theo trình tự, tạo hiệu ứng chiếu sáng tự động khi di chuyển qua hành lang.
+
+Khi không còn phát hiện vật cản trong 5 giây, hai đèn lần lượt tắt.
+
+Giải pháp giúp giảm thời gian hoạt động không cần thiết của đèn và nâng cao tính tự động hóa của hệ thống.
+
+---
+
+## 4. Thiết kế phần cứng
+
+### 🔌 4.1. Danh sách linh kiện
+
+| Linh kiện | Hình ảnh | Số lượng | Chức năng |
+|---|:---:|:---:|---|
+| ESP32 DevKitC | <img src="images/esp32.jpg" width="100"> | 1 | Xử lý và điều khiển trung tâm |
+| FC-51 | <img src="images/fc51.jpg" width="100"> | 3 | Phát hiện vật cản bằng hồng ngoại |
+| DHT11 | <img src="images/dht11.jpg" width="100"> | 1 | Đo nhiệt độ và độ ẩm |
+| MQ-2 | <img src="images/mq2.jpg" width="100"> | 1 | Phát hiện khí dễ cháy và khói |
+| LDR | <img src="images/ldr.jpg" width="100"> | 1 | Nhận biết ánh sáng môi trường |
+| OLED SSD1306 | <img src="images/oled.jpg" width="100"> | 1 | Hiển thị thông tin hệ thống |
+| LED | <img src="images/led.jpg" width="100"> | 7 | Chiếu sáng và cảnh báo |
+| Nút nhấn | <img src="images/button.jpg" width="100"> | 2 | Điều khiển thủ công |
+| Điện trở | <img src="images/resistor.jpg" width="100"> | Nhiều | Hạn dòng và chia áp |
+| Nguồn 5V | <img src="images/power.jpg" width="100"> | 1 | Cung cấp năng lượng |
+
+### 📍 4.2. Phân bố chân GPIO
+
+| Khu vực | Linh kiện | Chân ESP32 | Kiểu tín hiệu |
+|---|---|:---:|---|
+| Phòng khách | LED | GPIO13 | Digital Output |
+| Phòng khách | Nút nhấn | GPIO18 | Digital Input |
+| Phòng khách | DHT11 | GPIO23 | Digital |
+| Phòng khách | FC-51 | GPIO33 | Digital Input |
+| Phòng ngủ | LED trắng | GPIO25 | PWM |
+| Phòng ngủ | LED vàng | GPIO26 | PWM |
+| Phòng ngủ | Nút nhấn | GPIO27 | Digital Input |
+| Phòng bếp | LED chiếu sáng | GPIO4 | Digital Output |
+| Phòng bếp | LED cảnh báo | GPIO19 | Digital Output |
+| Phòng bếp | MQ-2 AO qua cầu chia áp | GPIO34 | ADC |
+| Phòng bếp | FC-51 | GPIO35 | Digital Input |
+| Hành lang | LED 1 | GPIO16 | Digital Output |
+| Hành lang | LED 2 | GPIO17 | Digital Output |
+| Hành lang | FC-51 | GPIO32 | Digital Input |
+| Hành lang | LDR DO | GPIO39 | Digital Input |
+| OLED | SDA | GPIO21 | I2C |
+| OLED | SCL | GPIO22 | I2C |
+
+### 🏠 4.3. Mô hình phần cứng thực tế
+
+<div align="center">
+
+<img src="images/model.jpg" width="650">
+
+*Hình 1. Mô hình nhà thông minh được triển khai trên phần cứng thực tế.*
+
+</div>
+
+---
+
+## 5. Kiến trúc hệ thống
+
+### 🧩 5.1. Sơ đồ khối tổng thể
 
 ```mermaid
 flowchart TB
-    subgraph SENSOR["KHỐI CẢM BIẾN"]
-        A["FC-51"]
-        B["DHT11"]
-        C["MQ-2"]
-        D["LDR"]
+
+    subgraph INPUT["01 · KHỐI CẢM BIẾN VÀ ĐẦU VÀO"]
+        direction LR
+        FC["FC-51 ×3<br/>Phát hiện vật cản"]
+        DHT["DHT11<br/>Nhiệt độ · Độ ẩm"]
+        MQ["MQ-2<br/>Tín hiệu khí gas"]
+        LDR["LDR<br/>Ánh sáng"]
+        BTN["Nút nhấn ×2<br/>Điều khiển tay"]
     end
 
-    subgraph INPUT["KHỐI ĐẦU VÀO"]
-        E["Nút nhấn phòng khách"]
-        F["Nút nhấn phòng ngủ"]
+    FC --> ESP
+    DHT --> ESP
+    MQ --> ESP
+    LDR --> ESP
+    BTN --> ESP
+
+    subgraph CONTROL["02 · KHỐI XỬ LÝ TRUNG TÂM"]
+        ESP["ESP32 DevKitC<br/>Arduino Framework"]
+        LOGIC["Thu thập dữ liệu<br/>Xử lý logic · ADC · PWM"]
+        ESP --> LOGIC
     end
 
-    SENSOR --> ESP
-    INPUT --> ESP
-
-    ESP["ESP32 DevKitC"]
-    ESP --> PROCESS["Xử lý dữ liệu và điều khiển"]
-
-    subgraph OUTPUT["KHỐI THỰC THI"]
-        G["LED phòng khách"]
-        H["LED trắng và vàng phòng ngủ"]
-        I["LED phòng bếp"]
-        J["LED đỏ cảnh báo"]
-        K["Hai LED hành lang"]
+    subgraph ACTUATOR["03 · KHỐI THỰC THI"]
+        direction TB
+        LR["Phòng khách<br/>LED chiếu sáng"]
+        BR["Phòng ngủ<br/>LED trắng · LED vàng"]
+        KT["Phòng bếp<br/>LED chiếu sáng · LED cảnh báo"]
+        HL["Hành lang<br/>LED 1 · LED 2"]
     end
 
-    PROCESS --> OUTPUT
-    PROCESS --> OLED["Màn hình OLED"]
+    subgraph DISPLAY["04 · KHỐI HIỂN THỊ"]
+        OLED["OLED SSD1306<br/>Nhiệt độ và trạng thái"]
+    end
 
-    PROCESS <--> WIFI["Wi-Fi"]
-    WIFI <--> MQTT["MQTT Broker Online"]
-    MQTT <--> NR["Node-RED Dashboard"]
-    NR <--> USER["Máy tính / Điện thoại"]
+    subgraph NETWORK["05 · KHỐI TRUYỀN THÔNG"]
+        WIFI["Wi-Fi / Internet"]
+        BROKER["MQTT Broker Online<br/>Trao đổi dữ liệu qua TLS"]
+        WIFI <-->|"MQTT"| BROKER
+    end
+
+    subgraph MONITOR["06 · KHỐI GIÁM SÁT VÀ ĐIỀU KHIỂN"]
+        NR["Node-RED<br/>Xử lý dữ liệu MQTT"]
+        DASH["Dashboard<br/>Biểu đồ · Trạng thái · Nút điều khiển"]
+        USER["Máy tính / Điện thoại"]
+        NR <--> DASH
+        DASH <--> USER
+    end
+
+    LOGIC --> LR
+    LOGIC --> BR
+    LOGIC --> KT
+    LOGIC --> HL
+    LOGIC --> OLED
+    LOGIC <-->|"Dữ liệu và lệnh"| WIFI
+    BROKER <--> NR
+
+    classDef sensor fill:#e8f1fc,stroke:#2563eb,color:#1e3a5f
+    classDef core fill:#173a63,stroke:#102b46,color:#ffffff
+    classDef actuator fill:#eaf7ee,stroke:#16a34a,color:#14532d
+    classDef display fill:#f3edff,stroke:#8b5cf6,color:#4c1d95
+    classDef network fill:#fff3df,stroke:#ea580c,color:#9a3412
+    classDef monitor fill:#e0f4f1,stroke:#0f766e,color:#134e4a
+
+    class FC,DHT,MQ,LDR,BTN sensor
+    class ESP,LOGIC core
+    class LR,BR,KT,HL actuator
+    class OLED display
+    class WIFI,BROKER network
+    class NR,DASH,USER monitor
 ```
 
-### ⚙️ Nguyên lý hoạt động
+### 🔄 5.2. Luồng xử lý của hệ thống
 
-**Phòng khách**
+```mermaid
+flowchart TD
+    START(["Khởi động hệ thống"])
+    INIT["Khởi tạo GPIO, cảm biến, OLED và Wi-Fi"]
+    READ["Đọc dữ liệu cảm biến và nút nhấn"]
+    CHECK["Xử lý điều kiện và trạng thái các phòng"]
+    OUT["Điều khiển LED và cập nhật OLED"]
+    NET{"MQTT đã kết nối?"}
+    SEND["Gửi dữ liệu lên broker<br/>Tiếp nhận lệnh điều khiển"]
+    LOCAL["Duy trì điều khiển tại chỗ"]
 
-- Cảm biến FC-51 phát hiện vật cản và tự động bật đèn.
-- Khi không còn phát hiện vật cản, đèn tắt sau 5 giây.
-- Người dùng có thể bật hoặc tắt đèn bằng nút nhấn.
-- DHT11 đo nhiệt độ và độ ẩm môi trường.
+    START --> INIT --> READ --> CHECK --> OUT --> NET
+    NET -->|"Có"| SEND
+    NET -->|"Không"| LOCAL
+    SEND --> READ
+    LOCAL --> READ
 
-**Phòng ngủ**
+    style START fill:#173a63,color:#ffffff,stroke:#173a63
+    style NET fill:#fff3df,color:#92400e,stroke:#d97706
+    style SEND fill:#e0f4f1,color:#134e4a,stroke:#0f766e
+    style LOCAL fill:#e8f1fc,color:#1e3a5f,stroke:#2563eb
+```
 
-- Nhấn nút lần thứ nhất: bật đèn trắng.
-- Nhấn nút lần thứ hai: chuyển sang đèn vàng.
-- Nhấn nút lần thứ ba: tắt đèn.
-- Nhấn giữ khi đèn đang bật: độ sáng thay đổi liên tục từ sáng đến tối rồi sáng trở lại.
-- Khi thả nút, hệ thống giữ nguyên độ sáng hiện tại.
+### 🌐 5.3. Giao thức truyền thông MQTT
 
-**Phòng bếp**
+MQTT được lựa chọn làm giao thức truyền thông nhờ mô hình Publish/Subscribe và khả năng trao đổi dữ liệu phù hợp với các thiết bị IoT.
 
-- FC-51 phát hiện vật cản và tự động bật đèn chiếu sáng.
-- MQ-2 liên tục thu thập giá trị ADC.
-- Khi giá trị ADC vượt ngưỡng đã thiết lập, LED đỏ nhấp nháy để cảnh báo.
+ESP32 thực hiện gửi dữ liệu cảm biến và trạng thái thiết bị lên MQTT Broker. Node-RED đăng ký nhận các bản tin tương ứng để xử lý và hiển thị dữ liệu.
 
-**Hành lang**
+Khi người dùng thao tác trên Dashboard, Node-RED gửi lệnh điều khiển về ESP32 thông qua MQTT.
 
-- LDR xác định điều kiện ánh sáng môi trường.
-- Khi trời tối và FC-51 phát hiện vật cản, hai LED sẽ sáng lần lượt.
-- Khi không còn phát hiện vật cản trong 5 giây, hai LED tắt lần lượt.
-- Khi môi trường đủ sáng, đèn không tự động bật.
-
-## 💻 6. Công nghệ sử dụng
-
-| Công nghệ | Chức năng |
+| MQTT Topic | Chức năng |
 |---|---|
-| Arduino IDE | Viết mã, biên dịch và nạp chương trình |
-| C/C++ | Ngôn ngữ lập trình ESP32 |
-| PWM | Điều chỉnh độ sáng đèn LED |
-| ADC | Đọc tín hiệu tương tự từ MQ-2 |
-| I2C | Giao tiếp với màn hình OLED |
-| Wi-Fi | Kết nối Internet |
-| MQTT | Trao đổi dữ liệu giữa ESP32 và broker |
-| Node-RED | Xử lý dữ liệu và xây dựng hệ thống giám sát |
-| Dashboard | Hiển thị dữ liệu và điều khiển từ xa |
-| GitHub | Lưu trữ mã nguồn và tài liệu đồ án |
+| `trangntt/home01/state` | Dữ liệu cảm biến và trạng thái thiết bị |
+| `trangntt/home01/availability` | Trạng thái kết nối |
+| `trangntt/home01/cmd/living` | Điều khiển phòng khách |
+| `trangntt/home01/cmd/bed` | Chọn chế độ đèn phòng ngủ |
+| `trangntt/home01/cmd/level` | Điều chỉnh độ sáng |
+| `trangntt/home01/cmd/kitchen` | Điều khiển đèn phòng bếp |
+| `trangntt/home01/cmd/hall` | Điều khiển hành lang |
 
-## 📈 7. Kết quả dự kiến
+### 💻 5.4. Công nghệ phát triển
 
-Sau khi hoàn thành, hệ thống dự kiến đạt được:
+| Công nghệ | Vai trò |
+|---|---|
+| Arduino IDE | Lập trình và nạp chương trình cho ESP32 |
+| C/C++ | Xây dựng thuật toán xử lý và điều khiển |
+| ADC | Thu thập tín hiệu tương tự |
+| PWM | Điều chỉnh độ sáng đèn |
+| I2C | Giao tiếp màn hình OLED |
+| Wi-Fi | Kết nối mạng |
+| MQTT | Truyền và nhận dữ liệu IoT |
+| Node-RED | Xây dựng hệ thống xử lý và điều khiển |
+| Dashboard | Giám sát trực quan và tương tác người dùng |
+| GitHub | Quản lý mã nguồn và tài liệu |
 
-**✅ Điều khiển chiếu sáng thông minh tại bốn khu vực trong nhà.**
+---
 
-**✅ Tự động bật, tắt đèn dựa trên cảm biến hồng ngoại và ánh sáng môi trường.**
+## 6. Kết quả dự kiến
 
-**✅ Thay đổi màu sắc và điều chỉnh độ sáng đèn phòng ngủ bằng nút nhấn.**
+Sau khi hoàn thiện toàn bộ hệ thống, đề tài hướng tới các kết quả sau:
 
-**✅ Đo và giám sát nhiệt độ, độ ẩm môi trường.**
+| Nội dung | Kết quả mong đợi |
+|---|---|
+| Chiếu sáng tự động | Điều khiển đèn theo tín hiệu cảm biến |
+| Tiết kiệm năng lượng | Giảm thời gian bật đèn không cần thiết |
+| Điều khiển phòng ngủ | Chuyển màu và điều chỉnh độ sáng linh hoạt |
+| Giám sát môi trường | Thu thập nhiệt độ, độ ẩm và tín hiệu MQ-2 |
+| Cảnh báo | Phát hiện tín hiệu khí gas vượt ngưỡng |
+| Hiển thị tại chỗ | Theo dõi thông tin trên OLED |
+| Giám sát từ xa | Theo dõi dữ liệu trên Node-RED Dashboard |
+| Điều khiển từ xa | Thay đổi trạng thái đèn qua MQTT |
+| Khả năng vận hành độc lập | Duy trì điều khiển tại chỗ khi mất mạng |
 
-**✅ Cảnh báo bằng LED đỏ khi tín hiệu cảm biến MQ-2 vượt ngưỡng cài đặt.**
+### 📊 Giao diện giám sát
 
-**✅ Hiển thị thông tin và trạng thái thiết bị trên màn hình OLED.**
+<div align="center">
 
-**✅ Truyền dữ liệu và nhận lệnh điều khiển thông qua MQTT Broker.**
+<img src="images/dashboard.jpg" width="800">
 
-**✅ Giám sát và điều khiển các thiết bị trên máy tính hoặc điện thoại thông qua Node-RED Dashboard.**
+*Hình 2. Giao diện giám sát và điều khiển hệ thống nhà thông minh.*
 
-**✅ Duy trì các chức năng điều khiển tại chỗ khi mất kết nối Internet.**
+</div>
 
-## ⚠️ 8. Hạn chế và hướng phát triển
+### 🌱 Giá trị ứng dụng
 
-### Hạn chế
+Hệ thống minh họa khả năng kết hợp công nghệ IoT với các nhu cầu thực tế trong sinh hoạt gia đình.
 
-- FC-51 có khoảng cách phát hiện ngắn và chưa xác định được chính xác số người trong phòng.
-- MQ-2 cần được hiệu chỉnh ngưỡng theo điều kiện môi trường thực tế.
-- Hệ thống hiện tại sử dụng mô hình LED công suất nhỏ.
-- Khả năng điều khiển từ xa phụ thuộc vào kết nối mạng.
+Việc tự động hóa chiếu sáng góp phần hạn chế lãng phí năng lượng. Khả năng giám sát môi trường và cảnh báo tại chỗ hỗ trợ người dùng nhận biết những thay đổi bất thường.
 
-Đây là mô hình thử nghiệm phục vụ học tập, không thay thế thiết bị báo khí gas hoặc báo cháy đạt chuẩn an toàn.
+Kiến trúc hệ thống có khả năng mở rộng để tích hợp thêm cảm biến và thiết bị điều khiển trong tương lai.
 
-### Hướng phát triển
+---
 
-- Bổ sung cảm biến hiện diện và chức năng đếm người.
-- Tích hợp cảnh báo qua điện thoại.
-- Lưu trữ dữ liệu môi trường để thống kê và phân tích.
-- Bổ sung chức năng đo và thống kê điện năng tiêu thụ.
-- Mở rộng điều khiển quạt, điều hòa và các thiết bị điện khác.
+## 7. Hạn chế và hướng phát triển
 
-## 📚 9. Tài liệu tham khảo
+### 7.1. Hạn chế
 
-1. [Tài liệu ESP32 – Espressif Systems](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/)
-2. [Trang chủ Arduino](https://www.arduino.cc/)
-3. [Tài liệu Node-RED](https://nodered.org/docs/)
-4. [Trang chủ giao thức MQTT](https://mqtt.org/)
+- Phạm vi phát hiện của FC-51 còn giới hạn.
+- Hệ thống chưa có khả năng đếm và xác định chính xác số người.
+- Cảm biến MQ-2 cần được ổn định và hiệu chỉnh theo môi trường thực tế.
+- Mô hình đang sử dụng đèn LED công suất nhỏ.
+- Chức năng điều khiển từ xa phụ thuộc vào kết nối mạng.
+
+### 7.2. Hướng phát triển
+
+- Tích hợp cảm biến hiện diện và đếm người.
+- Bổ sung chức năng cảnh báo trên điện thoại.
+- Lưu trữ dữ liệu môi trường theo thời gian.
+- Giám sát và thống kê điện năng tiêu thụ.
+- Tích hợp thêm quạt, điều hòa và thiết bị điện gia dụng.
+- Nghiên cứu các thuật toán tối ưu hóa hoạt động chiếu sáng.
+
+> **Lưu ý:** Hệ thống là mô hình nghiên cứu và học tập. Chức năng cảnh báo MQ-2 không thay thế thiết bị báo khí gas hoặc báo cháy chuyên dụng được chứng nhận.
+
+---
+
+## 8. Tài liệu tham khảo
+
+1. [ESP32 Technical Documentation – Espressif Systems](https://docs.espressif.com/)
+2. [Arduino Documentation](https://docs.arduino.cc/)
+3. [MQTT Protocol](https://mqtt.org/)
+4. [Node-RED Documentation](https://nodered.org/docs/)
 5. [FlowFuse Dashboard](https://dashboard.flowfuse.com/)
-6. [Tài liệu cảm biến MQ-2](https://www.winsen-sensor.com/sensors/combustible-sensor/mq2.html)
+6. [MQ-2 Gas Sensor – Winsen](https://www.winsen-sensor.com/sensors/combustible-sensor/mq2.html)
+
+---
+
+<div align="center">
+
+**SMART HOME IoT – ESP32**
+
+*Ứng dụng công nghệ IoT hướng tới không gian sống thông minh, tiện nghi và tiết kiệm năng lượng.*
+
+</div>
