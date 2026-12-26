@@ -1,122 +1,243 @@
-## Sinh viên: Nguyễn Thị Thu Trang
-## Mã Sinh Viên: 23001633
+# 🏠 THIẾT KẾ HỆ THỐNG CHIẾU SÁNG THÔNG MINH VÀ GIÁM SÁT MÔI TRƯỜNG TRONG NHÀ ỨNG DỤNG IoT
 
-
-# ĐỀ TÀI ĐỀ XUẤT: HỆ THỐNG IoT GIÁM SÁT CHẤT LƯỢNG NƯỚC SỬ DỤNG ESP32
-## 📌 1. Đặt bài toán 
+## 📌 1. Đặt bài toán
 
 💡 **Bối cảnh thực tế**
 
-Nước là nguồn tài nguyên thiết yếu trong sinh hoạt, sản xuất nông nghiệp và nuôi trồng thủy sản. Tuy nhiên, chất lượng nước có thể thay đổi theo thời gian do các yếu tố môi trường, hoạt động sản xuất và quá trình ô nhiễm.
+Trong cuộc sống hiện đại, nhu cầu sử dụng các thiết bị điện thông minh trong gia đình ngày càng tăng. Hệ thống chiếu sáng, giám sát nhiệt độ, độ ẩm và cảnh báo khí gas đóng vai trò quan trọng trong việc nâng cao chất lượng cuộc sống, tiết kiệm năng lượng và đảm bảo an toàn cho người sử dụng.
 
 ⚠️ **Vấn đề cần giải quyết**
 
-Trong thực tế, việc kiểm tra chất lượng nước ở nhiều hộ gia đình, bể chứa hoặc mô hình nuôi trồng thủy sản vẫn chủ yếu dựa vào phương pháp đo thủ công. Phương pháp này có một số hạn chế:
+Trong thực tế, các thiết bị chiếu sáng trong gia đình vẫn thường được điều khiển thủ công, tồn tại một số hạn chế:
 
-- ⏱️ Không thể theo dõi chất lượng nước liên tục.
-- 📉 Khó phát hiện kịp thời những thay đổi bất thường.
-- 📍 Người dùng phải trực tiếp đến vị trí lấy mẫu để kiểm tra.
-- 📱 Thiếu khả năng giám sát và cảnh báo từ xa.
+- 💡 Đèn có thể bị bỏ quên khi không sử dụng, gây lãng phí điện năng.
+- 🌙 Hệ thống chiếu sáng chưa tự động thích ứng với ánh sáng môi trường.
+- 🏠 Người dùng phải trực tiếp bật hoặc tắt thiết bị tại từng phòng.
+- ⚠️ Khó phát hiện kịp thời những dấu hiệu bất thường liên quan đến khí gas trong phòng bếp.
+- 📱 Thiếu khả năng giám sát và điều khiển các thiết bị từ xa.
 
 🚀 **Ý tưởng đề xuất**
 
-Xuất phát từ nhu cầu theo dõi chất lượng nước thường xuyên và thuận tiện hơn, đề tài đề xuất xây dựng một hệ thống giám sát chất lượng nước ứng dụng công nghệ IoT.
+Xuất phát từ những vấn đề trên, đề tài đề xuất xây dựng một hệ thống chiếu sáng thông minh kết hợp giám sát môi trường trong nhà ứng dụng công nghệ IoT.
 
-Hệ thống sử dụng ESP32 kết hợp với các cảm biến để thu thập thông số nước, truyền dữ liệu qua Internet và cho phép người dùng giám sát từ xa trên máy tính hoặc điện thoại thông qua Node-RED Dashboard.
-## 🎯 2. Mục tiêu đề tài 
+Hệ thống sử dụng ESP32 kết hợp với các cảm biến, nút nhấn và đèn LED để xây dựng mô hình nhà thông minh gồm bốn khu vực: phòng khách, phòng ngủ, phòng bếp và hành lang.
 
-- 🔬 Xây dựng thiết bị có khả năng đo và giám sát một số thông số chất lượng nước.
-- ⚙️ Thu thập và xử lý dữ liệu cảm biến bằng ESP32.
-- 🌐 Truyền dữ liệu lên hệ thống giám sát thông qua giao thức MQTT.
-- 📊 Xây dựng giao diện Node-RED Dashboard để hiển thị thông số theo thời gian thực.
-- 🔔 Phát hiện và cảnh báo khi các thông số đo vượt ngưỡng cài đặt.
-## 🛠️ 3. Nội dung chính 
+Dữ liệu được truyền thông qua giao thức MQTT, cho phép người dùng theo dõi và điều khiển từ xa trên máy tính hoặc điện thoại thông qua Node-RED Dashboard.
 
-Hệ thống dự kiến phát triển các chức năng sau:
+## 🎯 2. Mục tiêu đề tài
 
-| STT | Chức năng | Mô tả |
-|:---:|---|---|
-| 01 | 🔬 Đo pH | Xác định độ axit hoặc kiềm của nước |
-| 02 | 💧 Đo TDS | Đo tổng chất rắn hòa tan |
-| 03 | 🌫️ Đo độ đục | Đánh giá mức độ đục của nước |
-| 04 | 🌡️ Đo nhiệt độ | Theo dõi nhiệt độ nước |
-| 05 | ⚙️ Xử lý dữ liệu | ESP32 thu thập và xử lý dữ liệu cảm biến |
-| 06 | 📡 Truyền thông | Gửi dữ liệu qua Wi-Fi và MQTT |
-| 07 | 📊 Giám sát | Hiển thị dữ liệu trên Node-RED Dashboard |
-| 08 | 🔔 Cảnh báo | Cảnh báo khi thông số vượt ngưỡng | 
-## 🔌 4. Phần cứng dự kiến 
+- 💡 Xây dựng hệ thống chiếu sáng tự động cho các khu vực trong nhà.
+- 🚶 Phát hiện người hoặc vật cản bằng cảm biến hồng ngoại FC-51.
+- 🌙 Điều khiển đèn dựa trên điều kiện ánh sáng môi trường.
+- 🛏️ Điều khiển màu sắc và độ sáng đèn phòng ngủ.
+- 🌡️ Giám sát nhiệt độ và độ ẩm bằng cảm biến DHT11.
+- 🔔 Phát hiện và cảnh báo khi tín hiệu cảm biến khí MQ-2 vượt ngưỡng.
+- ⚙️ Thu thập và xử lý dữ liệu bằng ESP32.
+- 🌐 Truyền dữ liệu thông qua giao thức MQTT.
+- 📊 Xây dựng giao diện giám sát và điều khiển bằng Node-RED Dashboard.
 
-| Linh kiện | Hình ảnh | Chức năng |
-|---|---|---|
-| ESP32 DevKit V1 | ![ESP32](esp.png) | Vi điều khiển trung tâm |
-| Cảm biến pH  | ![ph](ph.webp) | Đo độ PH |
-| Cảm biến TDS  |![TDS](TDS.png)  | Đo tổng chất rắn hòa tan |
-| Cảm biến Turbidity |![Turbidity](ducnuoc.png)| Đo độ đục nước |
-| Cảm biến DS18B20 | ![DS18B20](nhietdo.png) | Đo nhiệt độ nước |
-| Màn hình LCD | ![LCD](LCD.png) | Hiển thị kết quả |
-| Đèn LED | ![LED ](LED.png) | LED cảnh báo |
-## 🧩 5. Sơ đồ khối dự kiến 
+## 🛠️ 3. Nội dung chính
+
+| STT | Khu vực | Chức năng | Mô tả |
+|:---:|---|---|---|
+| 01 | Phòng khách | 💡 Chiếu sáng tự động | Bật đèn khi FC-51 phát hiện vật cản |
+| 02 | Phòng khách | 🔘 Điều khiển thủ công | Bật hoặc tắt đèn bằng nút nhấn |
+| 03 | Phòng khách | 🌡️ Giám sát môi trường | Đo nhiệt độ và độ ẩm bằng DHT11 |
+| 04 | Phòng ngủ | 🎨 Đổi chế độ đèn | Chuyển đổi giữa đèn trắng, đèn vàng và tắt |
+| 05 | Phòng ngủ | 🔆 Điều chỉnh độ sáng | Nhấn giữ nút để thay đổi độ sáng bằng PWM |
+| 06 | Phòng bếp | 💡 Chiếu sáng tự động | Bật đèn khi FC-51 phát hiện vật cản |
+| 07 | Phòng bếp | ⚠️ Cảnh báo khí gas | LED đỏ nhấp nháy khi MQ-2 vượt ngưỡng |
+| 08 | Hành lang | 🌙 Nhận biết sáng tối | Sử dụng LDR xác định điều kiện ánh sáng |
+| 09 | Hành lang | 🚶 Chiếu sáng tuần tự | Hai LED bật lần lượt khi trời tối và có vật cản |
+| 10 | Toàn hệ thống | 🖥️ Hiển thị | OLED hiển thị nhiệt độ và trạng thái đèn |
+| 11 | Toàn hệ thống | 📡 Truyền thông | Truyền dữ liệu qua Wi-Fi và MQTT |
+| 12 | Toàn hệ thống | 📊 Giám sát từ xa | Theo dõi và điều khiển qua Node-RED Dashboard |
+
+## 🔌 4. Phần cứng sử dụng
+
+| Linh kiện | Số lượng | Hình ảnh | Chức năng |
+|---|:---:|---|---|
+| ESP32 DevKitC | 1 | ![ESP32](images/esp32.jpg) | Vi điều khiển trung tâm |
+| Cảm biến FC-51 | 3 | ![FC-51](images/fc51.jpg) | Phát hiện vật cản |
+| Cảm biến DHT11 | 1 | ![DHT11](images/dht11.jpg) | Đo nhiệt độ và độ ẩm |
+| Cảm biến MQ-2 | 1 | ![MQ-2](images/mq2.jpg) | Phát hiện khí dễ cháy và khói |
+| Cảm biến LDR | 1 | ![LDR](images/ldr.jpg) | Nhận biết ánh sáng môi trường |
+| Màn hình OLED SSD1306 | 1 | ![OLED](images/oled.jpg) | Hiển thị thông tin hệ thống |
+| Đèn LED | 7 | ![LED](images/led.jpg) | Chiếu sáng và cảnh báo |
+| Nút nhấn | 2 | ![Button](images/button.jpg) | Điều khiển thiết bị |
+| Điện trở | Nhiều | ![Resistor](images/resistor.jpg) | Hạn dòng và chia áp |
+| Nguồn điện 5V | 1 | ![Nguồn](images/power.jpg) | Cấp nguồn cho hệ thống |
+
+### 📍 Bảng kết nối chân ESP32
+
+| Khu vực | Linh kiện | GPIO |
+|---|---|:---:|
+| Phòng khách | LED chiếu sáng | 13 |
+| Phòng khách | Nút nhấn | 18 |
+| Phòng khách | DHT11 | 23 |
+| Phòng khách | FC-51 | 33 |
+| Phòng ngủ | LED trắng | 25 |
+| Phòng ngủ | LED vàng | 26 |
+| Phòng ngủ | Nút nhấn | 27 |
+| Phòng bếp | LED chiếu sáng | 4 |
+| Phòng bếp | LED đỏ cảnh báo | 19 |
+| Phòng bếp | MQ-2 AO qua cầu chia áp | 34 |
+| Phòng bếp | FC-51 | 35 |
+| Hành lang | LED 1 | 16 |
+| Hành lang | LED 2 | 17 |
+| Hành lang | FC-51 | 32 |
+| Hành lang | LDR DO | 39 |
+| OLED | SDA | 21 |
+| OLED | SCL | 22 |
+
+## 🧩 5. Sơ đồ khối hệ thống
 
 Hệ thống được chia thành các khối chức năng chính:
 
-**Khối cảm biến:** Thu thập các thông số chất lượng nước gồm pH, TDS, độ đục và nhiệt độ.
+**Khối cảm biến:** Thu thập thông tin về vật cản, ánh sáng môi trường, nhiệt độ, độ ẩm và tín hiệu khí gas thông qua các cảm biến FC-51, LDR, DHT11 và MQ-2.
 
-**Khối xử lý trung tâm:** ESP32 tiếp nhận, xử lý và phân tích dữ liệu từ các cảm biến.
+**Khối điều khiển đầu vào:** Sử dụng nút nhấn để điều khiển thủ công đèn phòng khách, lựa chọn màu đèn và điều chỉnh độ sáng phòng ngủ.
 
-**Khối truyền thông:** Sử dụng Wi-Fi và giao thức MQTT để truyền dữ liệu lên máy chủ.
+**Khối xử lý trung tâm:** ESP32 tiếp nhận, xử lý dữ liệu cảm biến và thực hiện các thuật toán điều khiển chiếu sáng, cảnh báo khí gas.
 
-**Khối giám sát:** Sử dụng Node-RED Dashboard để hiển thị dữ liệu và theo dõi chất lượng nước từ xa.
+**Khối thực thi:** Bao gồm các đèn LED chiếu sáng tại từng khu vực và LED đỏ cảnh báo trong phòng bếp.
 
-Ngoài ra, ESP32 kết nối với màn hình OLED, LED RGB để hiển thị thông số và cảnh báo trực tiếp tại thiết bị.
+**Khối hiển thị:** Sử dụng màn hình OLED để hiển thị nhiệt độ, độ ẩm, trạng thái đèn và cảnh báo khí gas.
 
+**Khối truyền thông:** Sử dụng Wi-Fi và giao thức MQTT để trao đổi dữ liệu với broker online.
 
-## Sơ đồ khối hệ thống
+**Khối giám sát và điều khiển:** Sử dụng Node-RED Dashboard để người dùng theo dõi thông số và điều khiển các thiết bị từ xa.
+
+### Sơ đồ khối hệ thống
 
 ```mermaid
 flowchart TB
     subgraph SENSOR["KHỐI CẢM BIẾN"]
-        A["Cảm biến pH"]
-        B["Cảm biến nhiệt độ DS18B20"]
-        C["Cảm biến độ đục"]
-        D["Cảm biến TDS"]
+        A["FC-51"]
+        B["DHT11"]
+        C["MQ-2"]
+        D["LDR"]
     end
 
-    A --> ESP
-    B --> ESP
-    C --> ESP
-    D --> ESP
+    subgraph INPUT["KHỐI ĐẦU VÀO"]
+        E["Nút nhấn phòng khách"]
+        F["Nút nhấn phòng ngủ"]
+    end
 
-    ESP["ESP32 DevKit V1"]
-    ESP --> PROCESS["Xử lý dữ liệu"]
+    SENSOR --> ESP
+    INPUT --> ESP
 
-    PROCESS --> WIFI["Wi-Fi"]
-    WIFI <--> MQTT["MQTT Broker"]
+    ESP["ESP32 DevKitC"]
+    ESP --> PROCESS["Xử lý dữ liệu và điều khiển"]
 
-    MQTT <--> APP["Ứng dụng giám sát"]
-    APP --> USER["Người dùng"]
+    subgraph OUTPUT["KHỐI THỰC THI"]
+        G["LED phòng khách"]
+        H["LED trắng và vàng phòng ngủ"]
+        I["LED phòng bếp"]
+        J["LED đỏ cảnh báo"]
+        K["Hai LED hành lang"]
+    end
+
+    PROCESS --> OUTPUT
+    PROCESS --> OLED["Màn hình OLED"]
+
+    PROCESS <--> WIFI["Wi-Fi"]
+    WIFI <--> MQTT["MQTT Broker Online"]
+    MQTT <--> NR["Node-RED Dashboard"]
+    NR <--> USER["Máy tính / Điện thoại"]
 ```
 
+### ⚙️ Nguyên lý hoạt động
 
+**Phòng khách**
 
-## 📈 6. Kết quả dự kiến 
+- Cảm biến FC-51 phát hiện vật cản và tự động bật đèn.
+- Khi không còn phát hiện vật cản, đèn tắt sau 5 giây.
+- Người dùng có thể bật hoặc tắt đèn bằng nút nhấn.
+- DHT11 đo nhiệt độ và độ ẩm môi trường.
+
+**Phòng ngủ**
+
+- Nhấn nút lần thứ nhất: bật đèn trắng.
+- Nhấn nút lần thứ hai: chuyển sang đèn vàng.
+- Nhấn nút lần thứ ba: tắt đèn.
+- Nhấn giữ khi đèn đang bật: độ sáng thay đổi liên tục từ sáng đến tối rồi sáng trở lại.
+- Khi thả nút, hệ thống giữ nguyên độ sáng hiện tại.
+
+**Phòng bếp**
+
+- FC-51 phát hiện vật cản và tự động bật đèn chiếu sáng.
+- MQ-2 liên tục thu thập giá trị ADC.
+- Khi giá trị ADC vượt ngưỡng đã thiết lập, LED đỏ nhấp nháy để cảnh báo.
+
+**Hành lang**
+
+- LDR xác định điều kiện ánh sáng môi trường.
+- Khi trời tối và FC-51 phát hiện vật cản, hai LED sẽ sáng lần lượt.
+- Khi không còn phát hiện vật cản trong 5 giây, hai LED tắt lần lượt.
+- Khi môi trường đủ sáng, đèn không tự động bật.
+
+## 💻 6. Công nghệ sử dụng
+
+| Công nghệ | Chức năng |
+|---|---|
+| Arduino IDE | Viết mã, biên dịch và nạp chương trình |
+| C/C++ | Ngôn ngữ lập trình ESP32 |
+| PWM | Điều chỉnh độ sáng đèn LED |
+| ADC | Đọc tín hiệu tương tự từ MQ-2 |
+| I2C | Giao tiếp với màn hình OLED |
+| Wi-Fi | Kết nối Internet |
+| MQTT | Trao đổi dữ liệu giữa ESP32 và broker |
+| Node-RED | Xử lý dữ liệu và xây dựng hệ thống giám sát |
+| Dashboard | Hiển thị dữ liệu và điều khiển từ xa |
+| GitHub | Lưu trữ mã nguồn và tài liệu đồ án |
+
+## 📈 7. Kết quả dự kiến
 
 Sau khi hoàn thành, hệ thống dự kiến đạt được:
 
-**✅ Đo và giám sát các thông số chất lượng nước gồm pH, TDS, độ đục và nhiệt độ.**
+**✅ Điều khiển chiếu sáng thông minh tại bốn khu vực trong nhà.**
 
-**✅ Hiển thị các giá trị đo được trực tiếp trên màn hình OLED.**
+**✅ Tự động bật, tắt đèn dựa trên cảm biến hồng ngoại và ánh sáng môi trường.**
 
-**✅ Truyền dữ liệu cảm biến lên MQTT Broker thông qua kết nối Wi-Fi.**
+**✅ Thay đổi màu sắc và điều chỉnh độ sáng đèn phòng ngủ bằng nút nhấn.**
 
-**✅ Hiển thị các thông số đo theo thời gian thực trên giao diện Node-RED Dashboard.**
+**✅ Đo và giám sát nhiệt độ, độ ẩm môi trường.**
 
-**✅ Cho phép người dùng theo dõi chất lượng nước từ xa thông qua máy tính hoặc điện thoại.**
+**✅ Cảnh báo bằng LED đỏ khi tín hiệu cảm biến MQ-2 vượt ngưỡng cài đặt.**
 
-**✅ Cảnh báo bằng LED RGB khi các thông số vượt quá ngưỡng cho phép đã thiết lập.**
-## 📚 7. TÀI LIỆU THAM KHẢO
+**✅ Hiển thị thông tin và trạng thái thiết bị trên màn hình OLED.**
 
-1. [Datasheet ESP32-WROOM-32 – Espressif Systems](https://documentation.espressif.com/esp32-wroom-32_datasheet_en.html)
-2. [Tài liệu Node-RED](https://nodered.org/docs/)
-3. [Trang chủ giao thức MQTT](https://mqtt.org/)
-4. [Trang chủ DFRobot](https://www.dfrobot.com/)
-5. [Datasheet cảm biến DS18B20](https://www.analog.com/en/products/ds18b20.html)
+**✅ Truyền dữ liệu và nhận lệnh điều khiển thông qua MQTT Broker.**
+
+**✅ Giám sát và điều khiển các thiết bị trên máy tính hoặc điện thoại thông qua Node-RED Dashboard.**
+
+**✅ Duy trì các chức năng điều khiển tại chỗ khi mất kết nối Internet.**
+
+## ⚠️ 8. Hạn chế và hướng phát triển
+
+### Hạn chế
+
+- FC-51 có khoảng cách phát hiện ngắn và chưa xác định được chính xác số người trong phòng.
+- MQ-2 cần được hiệu chỉnh ngưỡng theo điều kiện môi trường thực tế.
+- Hệ thống hiện tại sử dụng mô hình LED công suất nhỏ.
+- Khả năng điều khiển từ xa phụ thuộc vào kết nối mạng.
+
+Đây là mô hình thử nghiệm phục vụ học tập, không thay thế thiết bị báo khí gas hoặc báo cháy đạt chuẩn an toàn.
+
+### Hướng phát triển
+
+- Bổ sung cảm biến hiện diện và chức năng đếm người.
+- Tích hợp cảnh báo qua điện thoại.
+- Lưu trữ dữ liệu môi trường để thống kê và phân tích.
+- Bổ sung chức năng đo và thống kê điện năng tiêu thụ.
+- Mở rộng điều khiển quạt, điều hòa và các thiết bị điện khác.
+
+## 📚 9. Tài liệu tham khảo
+
+1. [Tài liệu ESP32 – Espressif Systems](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/)
+2. [Trang chủ Arduino](https://www.arduino.cc/)
+3. [Tài liệu Node-RED](https://nodered.org/docs/)
+4. [Trang chủ giao thức MQTT](https://mqtt.org/)
+5. [FlowFuse Dashboard](https://dashboard.flowfuse.com/)
+6. [Tài liệu cảm biến MQ-2](https://www.winsen-sensor.com/sensors/combustible-sensor/mq2.html)
