@@ -469,26 +469,24 @@ https://github.com/ChangChang27/Bai_giuaki/blob/main/smart.ino
 ---
 ---
 
+---
+
 ## 🎬 Video trình diễn thực tế
 
-Video giới thiệu tổng quan mô hình nhà thông minh và trình diễn các chức năng:
-
-- Chiếu sáng tự động tại các khu vực trong nhà.
-- Chuyển đổi màu sắc và điều chỉnh độ sáng đèn.
-- Giám sát nhiệt độ, độ ẩm và cảnh báo khí gas.
-- Giám sát và điều khiển thiết bị thông qua công nghệ IoT.
+Video trình diễn các chức năng chiếu sáng thông minh, giám sát môi trường và cảnh báo khí gas trên mô hình nhà thực tế.
 
 <div align="center">
 
 <h3>🏠 SMART HOME IoT – DEMONSTRATION</h3>
 
-<a href="https://drive.google.com/drive/folders/1mtDZww9G2sl2zOtXY16IGDV_Yi3M38Tu?usp=drive_link">
-  <img src="https://img.shields.io/badge/XEM_VIDEO-4285F4?style=for-the-badge&logo=googledrive&logoColor=white" alt="Xem video">
+<a href="https://drive.google.com/file/d/14UmGoSxPREbalOo1jPe7AHtxzd8UAxoh/view?usp=drive_link">
+  <img src="https://img.shields.io/badge/XEM_VIDEO_TRINH_DIEN-4285F4?style=for-the-badge&logo=googledrive&logoColor=white" alt="Xem video">
 </a>
 
-<p><i>Video trình diễn hoạt động của mô hình trên phần cứng thực tế.</i></p>
+<p><i>Nhấn vào nút phía trên để xem video trình diễn đồ án.</i></p>
 
 </div>
+
 
 ---
 <h2>🤝 Ý kiến đóng góp</h2>
