@@ -235,7 +235,7 @@ Sơ đồ bao gồm các khối chức năng:
 - Mạch điện trở hạn dòng LED và cầu chia áp MQ-2.
 
 <div align="center">
-  <img src="images/schematic.png" width="900">
+  <img src="mach_iot_fixed.png" width="900">
   <p><i>Hình 1. Sơ đồ nguyên lý hệ thống nhà thông minh sử dụng ESP32.</i></p>
 </div>
 
