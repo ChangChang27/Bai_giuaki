@@ -444,7 +444,25 @@ https://github.com/ChangChang27/Bai_giuaki/blob/main/smart.ino
 ---
 
 <div align="center">
+## 🤝 Ý kiến đóng góp
 
+Đề tài được thực hiện với mục đích nghiên cứu, học tập và ứng dụng công nghệ IoT vào thực tiễn. Trong quá trình thiết kế và triển khai, hệ thống khó tránh khỏi những hạn chế và thiếu sót cần tiếp tục hoàn thiện.
+
+Em rất mong nhận được những ý kiến đóng góp, nhận xét và đề xuất từ quý thầy cô cùng các bạn để cải thiện chất lượng và nâng cao tính ứng dụng của đề tài.
+
+Mọi ý kiến đóng góp vui lòng gửi tại [GitHub Issues](https://github.com/ChangChang27/Bai_giuaki/issues).
+
+**Em xin chân thành cảm ơn!** ❤️
+
+---
+
+<div align="center">
+
+⭐ Nếu bạn thấy đề tài hữu ích, hãy để lại một ngôi sao để ủng hộ dự án!
+
+**THANK YOU FOR YOUR ATTENTION!**
+
+</div>
 **SMART HOME IoT – ESP32**
 
 *Ứng dụng công nghệ IoT hướng tới không gian sống thông minh, tiện nghi và tiết kiệm năng lượng.*
