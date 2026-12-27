@@ -467,11 +467,28 @@ https://github.com/ChangChang27/Bai_giuaki/blob/main/smart.ino
 
 <div align="center">
 ---
-Video trình diễn mô hình nhà thông minh ứng dụng IoT, tích hợp chiếu sáng tự động, giám sát môi trường và cảnh báo khí gas.
+---
 
-Công nghệ sử dụng: ESP32, Arduino, MQTT và Node-RED.
-SMART HOME IoT – Demo hệ thống chiếu sáng thông minh sử dụng ESP32: https://drive.google.com/drive/folders/1mtDZww9G2sI2zOtXY16IGDV_Yi3M38Tu?usp=drive_link
-GitHub: https://github.com/ChangChang27/Bai_giuaki
+## 🎬 Video trình diễn thực tế
+
+Video giới thiệu tổng quan mô hình nhà thông minh và trình diễn các chức năng:
+
+- Chiếu sáng tự động tại các khu vực trong nhà.
+- Chuyển đổi màu sắc và điều chỉnh độ sáng đèn.
+- Giám sát nhiệt độ, độ ẩm và cảnh báo khí gas.
+- Giám sát và điều khiển thiết bị thông qua công nghệ IoT.
+
+<div align="center">
+
+### 🏠 SMART HOME IoT – DEMONSTRATION
+
+[![Xem video](https://img.shields.io/badge/▶_XEM_VIDEO_TRÌNH_DIỄN-4285F4?style=for-the-badge)](https://drive.google.com/drive/folders/1mtDZww9G2sl2zOtXY16IGDV_Yi3M38Tu?usp=drive_link)
+
+*Video trình diễn hoạt động của mô hình trên phần cứng thực tế.*
+
+</div>
+
+---
 <h2>🤝 Ý kiến đóng góp</h2>
 
 <p align="justify">
