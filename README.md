@@ -426,7 +426,12 @@ Kiến trúc hệ thống có khả năng mở rộng để tích hợp thêm c�
 > **Lưu ý:** Hệ thống là mô hình nghiên cứu và học tập. Chức năng cảnh báo MQ-2 không thay thế thiết bị báo khí gas hoặc báo cháy chuyên dụng được chứng nhận.
 
 ---
+## 💻 Mã nguồn chương trình
 
+Chương trình được phát triển bằng ngôn ngữ C/C++ trên Arduino IDE.
+
+📂 [Xem mã nguồn ESP32](SmartHome_Arduino/SmartHome_Arduino.ino)
+https://github.com/ChangChang27/Bai_giuaki/blob/main/smart.ino
 ## 8. Tài liệu tham khảo
 
 1. [ESP32 Technical Documentation – Espressif Systems](https://docs.espressif.com/)
