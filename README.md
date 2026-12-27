@@ -217,8 +217,7 @@ Giải pháp giúp giảm thời gian hoạt động không cần thiết của 
 | Hành lang | LED 2 | GPIO17 | Digital Output |
 | Hành lang | FC-51 | GPIO32 | Digital Input |
 | Hành lang | LDR DO | GPIO39 | Digital Input |
-| OLED | SDA | GPIO21 | I2C |
-| OLED | SCL | GPIO22 | I2C |
+
 
 ### 🏠 4.3. Mô hình phần cứng thực tế
 
