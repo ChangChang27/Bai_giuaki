@@ -217,9 +217,31 @@ Giải pháp giúp giảm thời gian hoạt động không cần thiết của 
 | Hành lang | LED 2 | GPIO17 | Digital Output |
 | Hành lang | FC-51 | GPIO32 | Digital Input |
 | Hành lang | LDR DO | GPIO39 | Digital Input |
+### 📐 4.3. Thiết kế sơ đồ nguyên lý (Schematic)
 
+Sơ đồ nguyên lý được xây dựng nhằm mô tả toàn bộ kết nối điện giữa ESP32 và các linh kiện trong hệ thống nhà thông minh.
 
-### 🏠 4.3. Mô hình phần cứng thực tế
+Việc thiết kế sơ đồ nguyên lý giúp xác định cách phân bố chân GPIO, tổ chức các đường nguồn, kiểm tra tính tương thích của tín hiệu và hạn chế sai sót trong quá trình lắp ráp phần cứng.
+
+Sơ đồ bao gồm các khối chức năng:
+
+- Khối nguồn cung cấp điện áp 3,3V và 5V.
+- Khối xử lý trung tâm ESP32.
+- Khối cảm biến FC-51, DHT11, MQ-2 và LDR.
+- Khối điều khiển chiếu sáng tại các phòng.
+- Khối nút nhấn điều khiển thủ công.
+- Khối cảnh báo khí gas.
+- Khối hiển thị OLED thông qua giao tiếp I2C.
+- Mạch điện trở hạn dòng LED và cầu chia áp MQ-2.
+
+<div align="center">
+  <img src="images/schematic.png" width="900">
+  <p><i>Hình 1. Sơ đồ nguyên lý hệ thống nhà thông minh sử dụng ESP32.</i></p>
+</div>
+
+Sơ đồ nguyên lý là cơ sở để triển khai lắp ráp phần cứng, kiểm tra kết nối, xử lý sự cố và phát triển hệ thống trong tương lai.
+
+### 🏠 4.4. Mô hình phần cứng thực tế
 
 <div align="center">
 
