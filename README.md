@@ -190,7 +190,7 @@ Giải pháp giúp giảm thời gian hoạt động không cần thiết của 
 | Linh kiện | Hình ảnh | Số lượng | Chức năng |
 |---|:---:|:---:|---|
 | ESP32 DevKit | <img src="images/esp32.jpg" width="100"> | 1 | Xử lý và điều khiển trung tâm |
-| FC-51 | <img src="images/fc51.jpg" width="100"> | 3 | Phát hiện vật cản bằng hồng ngoại |
+| FC-51 | <img src=""Screenshot 2026-12-27 092418.png"" width="100"> | 3 | Phát hiện vật cản bằng hồng ngoại |
 | DHT11 | <img src="images/dht11.jpg" width="100"> | 1 | Đo nhiệt độ và độ ẩm |
 | MQ-2 | <img src="images/mq2.jpg" width="100"> | 1 | Phát hiện khí dễ cháy và khói |
 | LDR | <img src="images/ldr.jpg" width="100"> | 1 | Nhận biết ánh sáng môi trường |
