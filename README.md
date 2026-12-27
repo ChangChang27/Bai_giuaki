@@ -388,9 +388,9 @@ Sau khi hoàn thiện toàn bộ hệ thống, đề tài hướng tới các k�
 
 <div align="center">
 
-<img src="images/dashboard.jpg" width="800">
+<img src="Screenshot 2026-12-27 103512.png" width="800">
 
-*Hình 2. Giao diện giám sát và điều khiển hệ thống nhà thông minh.*
+*Hình 2. Giao diện giám sát và điều khiển hệ thống.*
 
 </div>
 
