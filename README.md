@@ -197,7 +197,7 @@ Giải pháp giúp giảm thời gian hoạt động không cần thiết của 
 | OLED SSD1306 | <img src="images/oled.jpg" width="100"> | 1 | Hiển thị thông tin hệ thống |
 | LED | <img src="Screenshot 2026-12-27 095835.png" width="100"> | 7 | Chiếu sáng và cảnh báo |
 | Nút nhấn | <img src="Screenshot 2026-12-27 095913.png" width="100"> | 2 | Điều khiển thủ công |
-| Điện trở | <img src="images/resistor.jpg" width="100"> | Nhiều | Hạn dòng và chia áp |
+| Điện trở | <img src="Screenshot 2026-12-27 100109.png" width="100"> | Nhiều | Hạn dòng và chia áp |
 | Nguồn 5V | <img src="images/power.jpg" width="100"> | 1 | Cung cấp năng lượng |
 
 ### 📍 4.2. Phân bố chân GPIO
