@@ -482,7 +482,7 @@ Video giới thiệu tổng quan mô hình nhà thông minh và trình diễn c�
 
 ### 🏠 SMART HOME IoT – DEMONSTRATION
 
-[![Xem video](https://img.shields.io/badge/▶_XEM_VIDEO_TRÌNH_DIỄN-4285F4?style=for-the-badge)][(https://drive.google.com/drive/folders/1mtDZww9G2sl2zOtXY16IGDV_Yi3M38Tu?usp=drive_link)](https://drive.google.com/drive/folders/1mtDZww9G2sI2zOtXY16IGDV_Yi3M38Tu?usp=drive_link)
+[![Xem video](https://img.shields.io/badge/▶_XEM_VIDEO_TRÌNH_DIỄN-4285F4?style=for-the-badge)][(https://drive.google.com/drive/folders/1mtDZww9G2sl2zOtXY16IGDV_Yi3M38Tu?usp=drive_link)]
 
 *Video trình diễn hoạt động của mô hình trên phần cứng thực tế.*
 
