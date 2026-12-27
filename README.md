@@ -223,9 +223,9 @@ Giải pháp giúp giảm thời gian hoạt động không cần thiết của 
 
 <div align="center">
 
-<img src="images/model.jpg" width="650">
+<img src="mohinh.jpg" width="650">
 
-*Hình 1. Mô hình nhà thông minh được triển khai trên phần cứng thực tế.*
+*Hình 1. Mô hình được triển khai trên phần cứng thực tế.*
 
 </div>
 
