@@ -195,7 +195,7 @@ Giải pháp giúp giảm thời gian hoạt động không cần thiết của 
 | MQ-2 | <img src="Screenshot 2026-12-27 094753.png" width="100"> | 1 | Phát hiện khí dễ cháy và khói |
 | LDR | <img src="Screenshot 2026-12-27 095804.png" width="100"> | 1 | Nhận biết ánh sáng môi trường |
 | OLED SSD1306 | <img src="images/oled.jpg" width="100"> | 1 | Hiển thị thông tin hệ thống |
-| LED | <img src="images/led.jpg" width="100"> | 7 | Chiếu sáng và cảnh báo |
+| LED | <img src="Screenshot 2026-12-27 095835.png" width="100"> | 7 | Chiếu sáng và cảnh báo |
 | Nút nhấn | <img src="images/button.jpg" width="100"> | 2 | Điều khiển thủ công |
 | Điện trở | <img src="images/resistor.jpg" width="100"> | Nhiều | Hạn dòng và chia áp |
 | Nguồn 5V | <img src="images/power.jpg" width="100"> | 1 | Cung cấp năng lượng |
