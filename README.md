@@ -193,7 +193,7 @@ Giải pháp giúp giảm thời gian hoạt động không cần thiết của 
 | FC-51 | <img src=""Screenshot 2026-12-27 092418.png"" width="100"> | 3 | Phát hiện vật cản bằng hồng ngoại |
 | DHT11 | <img src="Screenshot 2026-12-27 093704.png" width="100"> | 1 | Đo nhiệt độ và độ ẩm |
 | MQ-2 | <img src="Screenshot 2026-12-27 094753.png" width="100"> | 1 | Phát hiện khí dễ cháy và khói |
-| LDR | <img src="images/ldr.jpg" width="100"> | 1 | Nhận biết ánh sáng môi trường |
+| LDR | <img src="Screenshot 2026-12-27 095804.png" width="100"> | 1 | Nhận biết ánh sáng môi trường |
 | OLED SSD1306 | <img src="images/oled.jpg" width="100"> | 1 | Hiển thị thông tin hệ thống |
 | LED | <img src="images/led.jpg" width="100"> | 7 | Chiếu sáng và cảnh báo |
 | Nút nhấn | <img src="images/button.jpg" width="100"> | 2 | Điều khiển thủ công |
